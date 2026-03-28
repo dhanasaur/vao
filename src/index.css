@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-cream:     #F5F0E8;
+    --bg-surface:   #FAFAF6;
+    --bg-card:      #FDFDFC;
+    --border-light: #EEE9DF;
+    --border-soft:  #DDD8CC;
+    --earth:        #2D3A1E;
+    --earth-light:  #3E5028;
+    --green-fresh:  #4A7C45;
+    --wheat:        #C8A96E;
+    --wheat-light:  #E4C98A;
+    --amber-shelf:  #D97706;
+    --rust:         #B85C38;
+    --rust-light:   #D4734E;
+    --red-critical: #B91C1C;
+    --charcoal:     #1C1C1C;
+    --text-muted:   #6B6B5E;
+  }
+
+  body {
+    background-color: var(--bg-cream);
+    color: var(--charcoal);
+    font-family: 'DM Sans', system-ui, sans-serif;
+  }
+
+  /* Font feature settings for tabular numbers on all numeric displays */
+  .tabular-nums, font-mono {
+    font-feature-settings: 'tnum';
+  }
+
+  /* Micro-polish on interactive elements */
+  button, a, input, select, textarea, .interactive {
+    transition: all 150ms cubic-bezier(0.4,0,0.2,1);
+  }
+
+  /* Focus styling */
+  *:focus-visible {
+    outline: 2px solid var(--rust);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .card-border {
+    border: 1px solid var(--border-soft);
+  }
+}
+
+@layer components {
+  /* Common Buttons */
+  .btn-primary {
+    @apply bg-[#B85C38] text-white px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-[#D4734E] shadow-sm;
+  }
+  .btn-ghost {
+    @apply bg-transparent text-[#1C1C1C] border border-[#DDD8CC] px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-[#FDFDFC] hover:border-[#C8A96E];
+  }
+  .btn-danger {
+    @apply bg-transparent text-[#B91C1C] border border-[#B91C1C]/30 px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-[#B91C1C]/5 hover:border-[#B91C1C]/50;
+  }
+  
+  /* Tables */
+  .th-cell {
+    @apply py-3 px-4 font-serif text-[13px] tracking-wide text-[#2D3A1E] border-b border-[#DDD8CC] bg-[#FAFAF6] whitespace-nowrap;
+  }
+  .td-cell {
+    @apply py-3 px-4 text-[14px] text-[#1C1C1C] border-b border-[#EEE9DF];
+  }
+  .tr-hover:hover {
+    @apply bg-[#FAFAF6]/80;
+  }
+}
+
+/* Keyframes */
+@keyframes slide-up {
+  from { transform: translateY(10px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+@keyframes ping-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: .4; transform: scale(0.85); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.animate-slide-up { animation: slide-up 0.22s cubic-bezier(0.16,1,0.3,1) both; }
+.animate-fade-in  { animation: fade-in 0.2s ease both; }
